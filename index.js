@@ -228,7 +228,7 @@ class SearchApi {
           return resp;
         }
       } catch (ex) {
-        this.logger.warning(`_getUrl() ${url} ${ex.name} ${ex.message}`);
+        this.logger.warn(`_getUrl() ${url} ${ex.name} ${ex.message}`);
         if (i >= 2 || ex.message.includes("418")) {
           throw ex;
         }
@@ -254,7 +254,7 @@ class SearchApi {
             const end = resp.data.indexOf(c2, start);
             return resp.data.substring(start, end);
           } catch (error) {
-            this.logger.warning(`_getVqd() keywords=${keywords} vqd not found`);
+            this.logger.warn(`_getVqd() keywords=${keywords} vqd not found`);
           }
         }
       }
